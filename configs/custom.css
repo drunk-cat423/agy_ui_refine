@@ -1,0 +1,104 @@
+/* ==========================================================================
+ * Claude Code 桌面端风格输入框 (对照真实 Claude Code Desktop UI 还原)
+ * 参数微调区：保存后约 4 秒热生效，无需重启 Antigravity
+ * ========================================================================== */
+
+/* 浅色模式变量（对照 Claude Desktop Code 标签页实机风格） */
+:root,
+body,
+body[data-agy-theme] {
+  --claude-composer-min-height: 68px !important;
+  --claude-composer-max-height: min(320px, 40vh) !important;
+  --claude-composer-radius: 12px !important;
+
+  --claude-composer-bg: #ffffff !important;
+  --claude-composer-border: rgba(0, 0, 0, 0.11) !important;
+  --claude-composer-border-hover: rgba(0, 0, 0, 0.16) !important;
+  --claude-composer-border-focus: rgba(0, 0, 0, 0.24) !important;
+  --claude-composer-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 深色模式变量（对照 claude.com/product/claude-code 官方 2026 桌面端真实色值） */
+:root.dark,
+:root.dark body,
+:root.dark body[data-agy-theme],
+body.dark,
+body[data-agy-theme].dark {
+  --claude-composer-bg: #1f1f1e !important;
+  --claude-composer-border: rgba(255, 255, 255, 0.10) !important;
+  --claude-composer-border-hover: rgba(255, 255, 255, 0.16) !important;
+  --claude-composer-border-focus: rgba(255, 255, 255, 0.22) !important;
+  --claude-composer-shadow: none !important;
+}
+
+/* 1. 统一外层框架：消除 Antigravity 原生双层套框，改为单层 1px 扁平细框 */
+:is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border) {
+  --nux-composer-frame-radius: var(--claude-composer-radius) !important;
+  padding: 0 !important;
+  border-radius: var(--claude-composer-radius) !important;
+  background-color: var(--claude-composer-bg) !important;
+  border: 1px solid var(--claude-composer-border) !important;
+  box-shadow: var(--claude-composer-shadow) !important;
+  outline: none !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+
+:is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border):hover:not(:focus-within) {
+  border-color: var(--claude-composer-border-hover) !important;
+}
+
+:is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border):focus-within {
+  border-color: var(--claude-composer-border-focus) !important;
+  box-shadow: var(--claude-composer-shadow) !important;
+}
+
+/* 2. 内层卡片去框去阴影，保留原生内边距比例不显臃肿 */
+:is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer) > .surface-composer-card,
+body[data-agy-theme] .surface-composer > .surface-composer-card,
+.surface-composer-card,
+.surface-composer-card:hover,
+.surface-composer-card:focus-within {
+  background-color: var(--claude-composer-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border-radius: calc(var(--claude-composer-radius) - 1px) !important;
+}
+
+/* 若顶部存在附件/状态条，内层卡片顶部直角衔接 */
+:is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer) > div:not(.surface-composer-card):not([aria-hidden="true"]):not(.voice-glow-ring):not(:where([data-testid^="holiday-"], .pointer-events-none.absolute.inset-0)):not(:empty):not([hidden]) ~ .surface-composer-card {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* 3. 调整输入框默认高度与最大撑开高度（不改 contenteditable padding，防止占位符错位） */
+.surface-composer-card [data-lexical-editor="true"],
+.surface-composer-card [contenteditable="true"],
+[data-testid="agent-input-box"] [contenteditable="true"] {
+  min-height: var(--claude-composer-min-height) !important;
+  line-height: 1.5 !important;
+}
+
+.surface-composer-card :is(.lexical-placeholder, [data-testid="composer-placeholder"], [data-testid="agent-input-placeholder"]) {
+  line-height: 1.5 !important;
+}
+
+.surface-composer-card [data-testid="agent-input-box"],
+.surface-composer-card div:has([contenteditable="true"]):not(:has(.agy-composer-footer)) {
+  max-height: var(--claude-composer-max-height) !important;
+}
+
+/* 4. 底部工具栏按钮：还原 Claude Code 桌面端的 6px 克制小圆角 */
+.surface-composer-card .agy-composer-footer :is([data-testid="model-selector-trigger"], button:not([data-testid="send-button"]):not(.agy-send-button)) {
+  border-radius: 6px !important;
+}
+
+.surface-composer-card .agy-composer-footer :is(button[data-testid="send-button"], .agy-send-button) {
+  border-radius: 8px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border) {
+    transition: none !important;
+  }
+}

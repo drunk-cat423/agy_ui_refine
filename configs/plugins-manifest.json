@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "description": "Antigravity UI & plugin migration manifest",
+  "plugins": [
+    {
+      "id": "agy-powertools",
+      "name": "Agy Powertools",
+      "type": "github-release",
+      "repo": "WhiteBr1ck/agy-powertools",
+      "testedVersion": "2.19.19",
+      "assetPattern": "agy-powertools-v*.zip",
+      "fallbackUrl": "https://github.com/WhiteBr1ck/agy-powertools/releases/download/v2.19.19/agy-powertools-v2.19.19.zip",
+      "required": true,
+      "installer": {
+        "windows": "install.ps1",
+        "unix": "install.sh"
+      },
+      "note": "提供自定义 CSS 热加载、紧凑布局、会话分支、上下文指示器等 UI 增强"
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "type": "builtin",
+      "enabled": true,
+      "required": false,
+      "note": "Antigravity 内置插件，通过 ~/.gemini/config/config.json 的 plugins.swarm.enabled 启用"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "type": "marketplace",
+      "catalogId": "antigravity-plugins-partners/plugin/notion",
+      "required": false,
+      "note": "可选的官方 Marketplace 插件。脚本不会自动安装，请在 Antigravity Plugins Manager 中手动安装并登录授权"
+    }
+  ]
+}

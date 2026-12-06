@@ -1,0 +1,20 @@
+{
+  "plugins": {
+    "agy-powertools": {
+      "enabled": true
+    },
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "userSettings": {
+    "themeMode": "THEME_MODE_DARK",
+    "contrast": "CONTRAST_LEVEL_STRONG",
+    "fontSize": 16,
+    "conversationWidth": "CONVERSATION_WIDTH_DEFAULT",
+    "contextUsageIndicatorEnabled": true,
+    "verboseConversationSteps": true,
+    "enableSoundsForSpecialEvents": true,
+    "screenReaderMode": false
+  }
+}
