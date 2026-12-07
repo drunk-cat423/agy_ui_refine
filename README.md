@@ -12,7 +12,7 @@
 | `agy-powertools` 插件安装（从官方 GitHub Release 安装） | ✅ 自动安装 | [configs/plugins-manifest.json](configs/plugins-manifest.json) |
 | 内置 `swarm` 插件启用状态 | ✅ 自动启用 | `configs/agy-ui-settings.json` |
 | `agy-powertools` 界面/布局/汉化/统计胶囊设置 | ✅ 深度合并复刻 | [configs/powertools-settings.json](configs/powertools-settings.json) → `~/.gemini/antigravity/plugin_data/agy-powertools/settings.json` |
-| Claude Code 桌面端风格样式（1px 单层细框输入框、行内代码/路径胶囊、正文 1.62 行高与轻字重） | ✅ 直接覆盖（先备份） | [configs/custom.css](configs/custom.css) → `~/.gemini/antigravity/plugin_data/agy-powertools/custom.css` |
+| Claude Code 桌面端风格样式（1px 单层细框输入框、行内代码/路径胶囊、正文 1.62 行高与轻字重、Markdown 表格宽度收敛） | ✅ 直接覆盖（先备份） | [configs/custom.css](configs/custom.css) → `~/.gemini/antigravity/plugin_data/agy-powertools/custom.css` |
 | `Notion` 插件（Official Marketplace） | ℹ️ 清单记录，按需手动安装并授权 | `antigravity-plugins-partners/plugin/notion` |
 | 历史聊天记录、账号/OAuth、本地权限策略、代理/SSH 配置 | ❌ 刻意排除 | 保留新机器原有环境与安全边界 |
 
@@ -68,10 +68,11 @@ bash ./scripts/restore.sh
 
 ## 界面样式微调（`configs/custom.css`）
 
-本仓库中的 [configs/custom.css](configs/custom.css) 对照 Claude Code 桌面端做了三项轻量优化：
+本仓库中的 [configs/custom.css](configs/custom.css) 对照 Claude Code 桌面端做了四项轻量优化：
 1. **单层细框输入框**：消除 Antigravity 原生外层 `.surface-composer` 与内层 `.surface-composer-card` 的双层套框，改用 `1px` 细框与 `12px` 圆角；
 2. **行内代码与路径胶囊**：为回复正文中的行内 `` `code` ``（文件名/路径/标识符）增加浅/深色自适应轻量底色与 `1px` 细边框；
-3. **正文排版与轻字重**：调整回复正文行高为 `1.62`、标题字重 `580`、加粗字重 `600`，保留代码块内部 `1.5` 紧凑行高并优化段落/标题留白。
+3. **正文排版与轻字重**：调整回复正文行高为 `1.62`、标题字重 `580`、加粗字重 `600`，保留代码块内部 `1.5` 紧凑行高并优化段落/标题留白；
+4. **Markdown 表格宽度收敛**：取消回复区宽表格的左右破栏溢出，使其与正文阅读列等宽对齐、不再遮挡左侧对话导航点，并保留表格内部横向滚动。
 
 顶部提供可调参数方便按需微调：
 

@@ -176,6 +176,17 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
   }
 }
 
+/* 7. Markdown 表格宽度收敛：与正文列等宽对齐，取消左右破栏溢出与导航点遮挡 */
+.md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode="column"],
+.md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode="column"]:dir(rtl),
+[data-testid="agent-response"] [data-markdown-root] .md-table-host[data-width-mode="column"] {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border) {
     transition: none !important;
