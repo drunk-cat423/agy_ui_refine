@@ -12,7 +12,7 @@
 | `agy-powertools` 插件安装（从官方 GitHub Release 安装） | ✅ 自动安装 | [configs/plugins-manifest.json](configs/plugins-manifest.json) |
 | 内置 `swarm` 插件启用状态 | ✅ 自动启用 | `configs/agy-ui-settings.json` |
 | `agy-powertools` 界面/布局/汉化/统计胶囊设置 | ✅ 深度合并复刻 | [configs/powertools-settings.json](configs/powertools-settings.json) → `~/.gemini/antigravity/plugin_data/agy-powertools/settings.json` |
-| Claude Code 桌面端风格输入框（1px 单层细框、12px 圆角、增高输入区） | ✅ 直接覆盖（先备份） | [configs/custom.css](configs/custom.css) → `~/.gemini/antigravity/plugin_data/agy-powertools/custom.css` |
+| Claude Code 桌面端风格样式（1px 单层细框输入框、行内代码/路径胶囊、正文 1.62 行高与轻字重） | ✅ 直接覆盖（先备份） | [configs/custom.css](configs/custom.css) → `~/.gemini/antigravity/plugin_data/agy-powertools/custom.css` |
 | `Notion` 插件（Official Marketplace） | ℹ️ 清单记录，按需手动安装并授权 | `antigravity-plugins-partners/plugin/notion` |
 | 历史聊天记录、账号/OAuth、本地权限策略、代理/SSH 配置 | ❌ 刻意排除 | 保留新机器原有环境与安全边界 |
 
@@ -66,14 +66,22 @@ bash ./scripts/restore.sh
 
 ---
 
-## 输入框样式微调（`configs/custom.css`）
+## 界面样式微调（`configs/custom.css`）
 
-本仓库中的 [configs/custom.css](configs/custom.css) 对照 Claude Code 桌面端做了单层细边框优化（消除 Antigravity 原生外层 `.surface-composer` 与内层 `.surface-composer-card` 的双层套框），并提供了 3 个顶部变量方便随时调整尺寸：
+本仓库中的 [configs/custom.css](configs/custom.css) 对照 Claude Code 桌面端做了三项轻量优化：
+1. **单层细框输入框**：消除 Antigravity 原生外层 `.surface-composer` 与内层 `.surface-composer-card` 的双层套框，改用 `1px` 细框与 `12px` 圆角；
+2. **行内代码与路径胶囊**：为回复正文中的行内 `` `code` ``（文件名/路径/标识符）增加浅/深色自适应轻量底色与 `1px` 细边框；
+3. **正文排版与轻字重**：调整回复正文行高为 `1.62`、标题字重 `580`、加粗字重 `600`，保留代码块内部 `1.5` 紧凑行高并优化段落/标题留白。
+
+顶部提供可调参数方便按需微调：
 
 ```css
---claude-composer-min-height: 68px !important;           /* 默认高度 */
+--claude-composer-min-height: 68px !important;             /* 默认高度 */
 --claude-composer-max-height: min(320px, 40vh) !important; /* 自动撑开上限 */
---claude-composer-radius: 12px !important;               /* 卡片圆角 */
+--claude-composer-radius: 12px !important;                 /* 卡片圆角 */
+--claude-prose-line-height: 1.62 !important;               /* 回复正文行高 */
+--claude-prose-heading-weight: 580 !important;             /* 标题字重 */
+--claude-prose-bold-weight: 600 !important;                /* 正文加粗字重 */
 ```
 
 ---
