@@ -1,5 +1,5 @@
 /* ==========================================================================
- * Claude Code 桌面端风格输入框 (对照真实 Claude Code Desktop UI 还原)
+ * Claude Code 桌面端风格输入框 + 回答正文阅读体验与安全细节优化
  * 参数微调区：保存后约 4 秒热生效，无需重启 Antigravity
  * ========================================================================== */
 
@@ -7,20 +7,35 @@
 :root,
 body,
 body[data-agy-theme] {
+  /* 输入框尺寸与边框（实色边框避免 Windows 小数 DPI 下圆角发细割裂） */
   --claude-composer-min-height: 68px !important;
   --claude-composer-max-height: min(320px, 40vh) !important;
   --claude-composer-radius: 12px !important;
 
   --claude-composer-bg: #ffffff !important;
-  --claude-composer-border: rgba(0, 0, 0, 0.11) !important;
-  --claude-composer-border-hover: rgba(0, 0, 0, 0.16) !important;
-  --claude-composer-border-focus: rgba(0, 0, 0, 0.24) !important;
+  --claude-composer-border: #e2e2df !important;
+  --claude-composer-border-hover: #d0d0cc !important;
+  --claude-composer-border-focus: #b8b8b3 !important;
   --claude-composer-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
-  --claude-inline-code-bg: rgba(0, 0, 0, 0.04) !important;
-  --claude-inline-code-border: rgba(0, 0, 0, 0.08) !important;
-  --claude-prose-line-height: 1.62 !important;
+
+  /* 回答正文阅读节奏与配色 */
+  --claude-prose-max-width: 760px !important;
+  --claude-prose-line-height: 1.64 !important;
   --claude-prose-heading-weight: 580 !important;
   --claude-prose-bold-weight: 600 !important;
+
+  --claude-prose-fg: #262523 !important;
+  --claude-prose-strong: #111110 !important;
+  --claude-prose-muted: #6b6a65 !important;
+  --claude-prose-code-bg: #f2f1ed !important;
+  --claude-prose-code-border: #e3e2dd !important;
+  --claude-prose-code-fg: #1f1e1d !important;
+  --claude-prose-pre-bg: #f7f7f5 !important;
+  --claude-prose-pre-border: #e5e5e0 !important;
+  --claude-prose-quote-border: #d4d3cd !important;
+  --claude-prose-table-head: rgba(0, 0, 0, 0.03) !important;
+  --claude-prose-divider: rgba(0, 0, 0, 0.09) !important;
+  --claude-prose-link: #1f6fe5 !important;
 }
 
 /* 深色模式变量（对照 claude.com/product/claude-code 官方 2026 桌面端真实色值） */
@@ -30,46 +45,62 @@ body[data-agy-theme] {
 body.dark,
 body[data-agy-theme].dark {
   --claude-composer-bg: #1f1f1e !important;
-  --claude-composer-border: rgba(255, 255, 255, 0.10) !important;
-  --claude-composer-border-hover: rgba(255, 255, 255, 0.16) !important;
-  --claude-composer-border-focus: rgba(255, 255, 255, 0.22) !important;
-  --claude-composer-shadow: none !important;
-  --claude-inline-code-bg: rgba(255, 255, 255, 0.055) !important;
-  --claude-inline-code-border: rgba(255, 255, 255, 0.09) !important;
+  --claude-composer-border: #383836 !important;
+  --claude-composer-border-hover: #464643 !important;
+  --claude-composer-border-focus: #545450 !important;
+  --claude-composer-shadow: 0 0 0 0 transparent !important;
+
+  --claude-prose-fg: #e5e3dc !important;
+  --claude-prose-strong: #f7f6f2 !important;
+  --claude-prose-muted: #9b9991 !important;
+  --claude-prose-code-bg: #2a2a28 !important;
+  --claude-prose-code-border: #3a3a37 !important;
+  --claude-prose-code-fg: #f1efe8 !important;
+  --claude-prose-pre-bg: #161615 !important;
+  --claude-prose-pre-border: #2c2c2a !important;
+  --claude-prose-quote-border: #484844 !important;
+  --claude-prose-table-head: rgba(255, 255, 255, 0.04) !important;
+  --claude-prose-divider: rgba(255, 255, 255, 0.09) !important;
+  --claude-prose-link: #64adff !important;
 }
 
-/* 1. 统一外层框架：消除 Antigravity 原生双层套框，改为单层 1px 扁平细框 */
+/* 1. 统一外层框架：使用实色 1px box-shadow 替代 border，避免 Chromium 小数 DPI 下圆角抗锯齿变细/割裂 */
 :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border) {
   --nux-composer-frame-radius: var(--claude-composer-radius) !important;
   padding: 0 !important;
   border-radius: var(--claude-composer-radius) !important;
   background-color: var(--claude-composer-bg) !important;
-  border: 1px solid var(--claude-composer-border) !important;
-  box-shadow: var(--claude-composer-shadow) !important;
+  background-clip: padding-box !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px var(--claude-composer-border), var(--claude-composer-shadow) !important;
   outline: none !important;
-  transition: border-color 140ms ease, background-color 140ms ease !important;
+  transition: box-shadow 140ms ease, background-color 140ms ease !important;
 }
 
 :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border):hover:not(:focus-within) {
-  border-color: var(--claude-composer-border-hover) !important;
+  box-shadow: 0 0 0 1px var(--claude-composer-border-hover), var(--claude-composer-shadow) !important;
 }
 
 :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border):focus-within {
-  border-color: var(--claude-composer-border-focus) !important;
-  box-shadow: var(--claude-composer-shadow) !important;
+  box-shadow: 0 0 0 1px var(--claude-composer-border-focus), var(--claude-composer-shadow) !important;
 }
 
-/* 2. 内层卡片去框去阴影，保留原生内边距比例不显臃肿 */
+/* 2. 内层卡片背景设为透明，消除内层圆角实底咬掉外层圆角内侧边缘造成的割裂缝 */
 :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer) > .surface-composer-card,
-body[data-agy-theme] .surface-composer > .surface-composer-card,
-.surface-composer-card,
-.surface-composer-card:hover,
-.surface-composer-card:focus-within {
-  background-color: var(--claude-composer-bg) !important;
+body[data-agy-theme] .surface-composer > .surface-composer-card {
+  background-color: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
   outline: none !important;
-  border-radius: calc(var(--claude-composer-radius) - 1px) !important;
+  border-radius: var(--claude-composer-radius) !important;
+}
+
+.surface-composer-card,
+.surface-composer-card:hover,
+.surface-composer-card:focus-within {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 /* 若顶部存在附件/状态条，内层卡片顶部直角衔接 */
@@ -104,17 +135,10 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
   border-radius: 8px !important;
 }
 
-/* 5. 行内代码与文件名/路径胶囊（浅/深色自适应） */
-[data-testid="agent-response"] [data-markdown-root] :not(pre) > code {
-  background-color: var(--claude-inline-code-bg) !important;
-  border: 1px solid var(--claude-inline-code-border) !important;
-  border-radius: 5px !important;
-  padding: 0.1em 0.35em !important;
-  font-size: 0.88em !important;
-}
-
-/* 6. 回复正文排版与轻字重（对齐 Claude Code 中文 1.62 行高与 580/600 轻字重，兼容紧凑模式） */
+/* 5. 回答正文排版、暖灰层级与行内代码胶囊（兼容紧凑模式，仅作用于正文） */
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] {
+  max-width: var(--claude-prose-max-width);
+  color: var(--claude-prose-fg) !important;
   line-height: var(--claude-prose-line-height) !important;
   letter-spacing: 0.005em !important;
 }
@@ -125,11 +149,11 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
 }
 
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] > :not(style) + :not(style) {
-  margin-block-start: 0.72em !important;
+  margin-block-start: 0.75em !important;
 }
 
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] li {
-  margin-block: 0.28em !important;
+  margin-block: 0.3em !important;
 }
 
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(li, blockquote) > :not(style) + :not(style) {
@@ -137,6 +161,7 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
 }
 
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--claude-prose-strong) !important;
   font-weight: var(--claude-prose-heading-weight) !important;
   letter-spacing: -0.015em !important;
   line-height: 1.34 !important;
@@ -144,39 +169,96 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
 }
 
 :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(strong, b) {
+  color: var(--claude-prose-strong) !important;
   font-weight: var(--claude-prose-bold-weight) !important;
 }
 
-/* 代码块内保持紧凑清晰，不继承正文 1.62 大行高 */
-:is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(pre, pre code) {
-  line-height: 1.5 !important;
-  letter-spacing: 0 !important;
-}
-
-/* 覆盖紧凑模式在 @layer theme 中的标题间距，拉出清晰层次感 */
+/* 覆盖紧凑模式在 @layer theme 中的标题与分割线间距 */
 @layer theme {
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] h1 {
     margin-block: 1.35em 0.35em !important;
   }
+
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] h2 {
     margin-block: 1.25em 0.3em !important;
   }
+
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] h3 {
     margin-block: 1.05em 0.25em !important;
   }
+
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(h4, h5, h6) {
     margin-block: 0.85em 0.2em !important;
   }
+
+  :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] hr {
+    margin-block: 1.15em !important;
+    border-color: var(--claude-prose-divider) !important;
+  }
+
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] > :first-child,
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] > style + :not(style) {
     margin-block-start: 0 !important;
   }
+
   :is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] > :last-child {
     margin-block-end: 0 !important;
   }
 }
 
-/* 7. Markdown 表格宽度收敛：与正文列等宽对齐，取消左右破栏溢出与导航点遮挡 */
+[data-testid="agent-response"] [data-markdown-root] :not(pre) > code {
+  background-color: var(--claude-prose-code-bg) !important;
+  color: var(--claude-prose-code-fg) !important;
+  border: 1px solid var(--claude-prose-code-border) !important;
+  border-radius: 5px !important;
+  padding: 0.1em 0.38em !important;
+  font-size: 0.875em !important;
+  line-height: 1.4 !important;
+}
+
+/* 代码块保持紧凑清晰，不继承正文行高 */
+:is(html, html[data-agy-compact]) [data-testid="agent-response"] [data-markdown-root] :is(pre, pre code) {
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] pre {
+  background-color: var(--claude-prose-pre-bg) !important;
+  border: 1px solid var(--claude-prose-pre-border) !important;
+  border-radius: 10px !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] blockquote {
+  border-inline-start: 3px solid var(--claude-prose-quote-border) !important;
+  padding-inline-start: 12px !important;
+  color: var(--claude-prose-muted) !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] table {
+  border-collapse: collapse;
+  border: 1px solid var(--claude-prose-divider) !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] thead {
+  background-color: var(--claude-prose-table-head) !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] :is(th, td) {
+  border: 1px solid var(--claude-prose-divider) !important;
+  padding: 7px 12px !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] th {
+  color: var(--claude-prose-strong) !important;
+  font-weight: 600 !important;
+}
+
+[data-testid="agent-response"] [data-markdown-root] a:not(.inline-pill) {
+  color: var(--claude-prose-link) !important;
+  text-underline-offset: 3px;
+}
+
+/* 6. Markdown 表格宽度收敛：与正文列等宽对齐，取消左右破栏溢出与导航点遮挡 */
 .md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode="column"],
 .md-table-bleed [data-testid="agent-response"] .md-table-host[data-width-mode="column"]:dir(rtl),
 [data-testid="agent-response"] [data-markdown-root] .md-table-host[data-width-mode="column"] {
@@ -187,8 +269,62 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
   transform: none !important;
 }
 
+/* 7. 用户消息气泡几何优化（仅调整圆角、内边距与去双框，保留原版主题色彩） */
+[data-testid="user-input-step"] .agy-user-bubble-frame {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-testid="user-input-step"] [data-testid="user-message-bubble"] {
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  line-height: 1.5 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 8. 工具调用 / 思考折叠行静默降噪（仅调透明度与圆角，零串色风险） */
+[data-testid="agent-response"] :is([data-testid="worked-for-collapsible"], [data-testid="agy-completion-tools-toggle"], [data-testid="tool-group-collapsible"]) {
+  opacity: 0.68;
+  border-radius: 6px !important;
+  transition: opacity 120ms ease;
+}
+
+[data-testid="agent-response"] :is([data-testid="worked-for-collapsible"], [data-testid="agy-completion-tools-toggle"], [data-testid="tool-group-collapsible"]):is(:hover, [aria-expanded="true"]) {
+  opacity: 1;
+}
+
+/* 9. 侧栏行圆角、长标题右侧柔和渐隐、细滚动条与减动效支持 */
+:is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"]) {
+  border-radius: 6px !important;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+:is(.agy-sidebar-row, [data-testid="conversation-row-sidebar"]) .truncate {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent);
+  text-overflow: clip !important;
+}
+
+:is([data-testid="conversation-view"], [data-testid="sidebar-navigation-items"]) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--claude-prose-divider) transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :is(#antigravity\.agentSidePanelInputBox, [id="antigravity.agentSidePanelInputBox"], .surface-composer, .surface-composer.bg-card-border) {
+  :is(
+    #antigravity\.agentSidePanelInputBox,
+    [id="antigravity.agentSidePanelInputBox"],
+    .surface-composer,
+    .surface-composer.bg-card-border,
+    [data-testid="worked-for-collapsible"],
+    [data-testid="agy-completion-tools-toggle"],
+    [data-testid="tool-group-collapsible"],
+    .agy-sidebar-row,
+    [data-testid="conversation-row-sidebar"]
+  ) {
     transition: none !important;
   }
 }
