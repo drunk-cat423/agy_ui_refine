@@ -36,6 +36,10 @@ body[data-agy-theme] {
   --claude-prose-table-head: rgba(0, 0, 0, 0.03) !important;
   --claude-prose-divider: rgba(0, 0, 0, 0.09) !important;
   --claude-prose-link: #1f6fe5 !important;
+
+  /* 用户消息气泡单层 1px 细边框（白底模式下与画布自然区分） */
+  --claude-user-bubble-border: #e2e2de !important;
+  --claude-user-bubble-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
 }
 
 /* 深色模式变量（对照 claude.com/product/claude-code 官方 2026 桌面端真实色值） */
@@ -62,6 +66,9 @@ body[data-agy-theme].dark {
   --claude-prose-table-head: rgba(255, 255, 255, 0.04) !important;
   --claude-prose-divider: rgba(255, 255, 255, 0.09) !important;
   --claude-prose-link: #64adff !important;
+
+  --claude-user-bubble-border: #323230 !important;
+  --claude-user-bubble-shadow: 0 0 0 0 transparent !important;
 }
 
 /* 1. 统一外层框架：使用实色 1px box-shadow 替代 border，避免 Chromium 小数 DPI 下圆角抗锯齿变细/割裂 */
@@ -282,7 +289,7 @@ body[data-agy-theme] .surface-composer > .surface-composer-card {
   padding: 10px 14px !important;
   line-height: 1.5 !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 1px var(--claude-user-bubble-border), var(--claude-user-bubble-shadow) !important;
 }
 
 /* 8. 工具调用 / 思考折叠行静默降噪（仅调透明度与圆角，零串色风险） */
